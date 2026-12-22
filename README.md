@@ -47,7 +47,7 @@ The **AI Plagiarism & Paraphrase Assistant** is a full-stack web application des
 ## ✨ Features
 
 ### 1. 🔍 Source Detection
-*   **Engine**: Gemini 2.5 Flash with Google Search Grounding.
+*   **Engine**: Gemini 3.8 Flash with Google Search Grounding.
 *   **Functionality**: Analyzes input text to identify likely origins, estimating the author and publication source.
 *   **Output**:
     *   Confidence Score (0-100%).
@@ -55,7 +55,7 @@ The **AI Plagiarism & Paraphrase Assistant** is a full-stack web application des
     *   **Grounding URLs**: Direct links to the sources found during the search.
 
 ### 2. Academic Paraphrasing
-*   **Engine**: Gemini 2.5 Flash.
+*   **Engine**: Gemini 3.8 Flash.
 *   **Functionality**: Rewrites text using a "Semantic-Preserving Transformation" methodology.
 *   **Key Constraints**:
     *   Maintains strict formal/academic tone.
@@ -120,7 +120,7 @@ The **AI Plagiarism & Paraphrase Assistant** is a full-stack web application des
 *   **Frontend**: Native HTML5, CSS3 (Inlined for performance), and Vanilla JavaScript.
 *   **Backend**: Node.js with Express.
 *   **AI Integration**: `@google/genai` SDK (Google Gemini API).
-*   **Models Used**: `gemini-2.5-flash` (Optimized for low latency).
+*   **Models Used**: `gemini-3.8-flash` (Optimized for low latency).
 
 ---
 
@@ -682,7 +682,7 @@ batchParaphrase('input.txt', 'results.json');
 - Academic tone compliance: **95%+**
 
 ### Model Performance
-- Using **Gemini 2.5 Flash** for optimal speed/quality balance
+- Using **Gemini 3.8 Flash** for optimal speed/quality balance
 - Token usage: ~500-1000 tokens per request
 - Model response time: 1-3 seconds
 
@@ -708,10 +708,10 @@ A: Yes, under the Apache 2.0 license. However, ensure you comply with Google Gem
 A: This tool combines real-time web search grounding with AI-powered paraphrasing. Traditional checkers only detect similarities; we also help you rewrite content academically.
 
 **Q: Does it work with non-English text?**  
-A: Currently optimized for English. Gemini 2.5 Flash supports multiple languages, but results may vary.
+A: Currently optimized for English. Gemini 3.8 Flash supports multiple languages, but results may vary.
 
 **Q: How much does the Gemini API cost?**  
-A: Check [Google AI pricing](https://ai.google.dev/pricing). Gemini 2.5 Flash is free for developers within rate limits, making this tool cost-effective for most users.
+A: Check [Google AI pricing](https://ai.google.dev/pricing). Gemini 3.8 Flash is free for developers within rate limits, making this tool cost-effective for most users.
 
 **Q: Can I run this offline?**  
 A: No, it requires internet connectivity to access the Gemini API and perform web search grounding.
