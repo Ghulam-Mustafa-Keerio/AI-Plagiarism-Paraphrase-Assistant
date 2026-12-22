@@ -6,16 +6,26 @@ const port = process.env.PORT || 3000;
 
 // Initialize Gemini Client
 // Ensure you have set the API_KEY environment variable.
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+const ai = apiKey ? new GoogleGenAI({ apiKey }) : null;
+const MAX_CHARS = 20000; // limits quota use on a public endpoint
 
 // LATENCY OPTIMIZATION:
-// Use 'gemini-2.5-flash' for both endpoints.
+// Use 'gemini-3.8-flash' for both endpoints.
 // This model provides the best balance of speed and quality for these specific tasks.
-const MODEL_SEARCH = 'gemini-2.5-flash';
-const MODEL_PARAPHRASE = 'gemini-2.5-flash';
+const MODEL_SEARCH = 'gemini-3.8-flash';
+const MODEL_PARAPHRASE = 'gemini-3.8-flash';
 
 app.use(express.json());
-app.use(express.static('.')); // Serve static files (index.html, style.css) from root
+app.use(express.static('public')); // Vercel serves public/ itself
+
+app.use('/api', (req, res, next) => {
+  if (!ai) return res.status(503).json({ error: 'The AI service is not configured yet.' });
+  const text = req.body?.text;
+  if (typeof text !== 'string' || !text.trim()) return res.status(400).json({ error: 'Text is required' });
+  if (text.length > MAX_CHARS) return res.status(413).json({ error: `Text is limited to ${MAX_CHARS} characters` });
+  next();
+});
 
 // --- Schemas ---
 const paraphraseSchema = {
@@ -96,7 +106,7 @@ app.post('/api/detect-source', async (req, res) => {
     const groundingChunks = response.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
     const urls = groundingChunks
       .map((chunk) => chunk.web?.uri)
-      .filter((uri) => uri);
+      .filter((uri) => uri && /^https?:\/\//.test(uri));
     
     // De-duplicate URLs and add to result
     result.grounding_urls = [...new Set(urls)];
@@ -115,7 +125,7 @@ app.post('/api/paraphrase', async (req, res) => {
     if (!text) return res.status(400).json({ error: 'Text is required' });
 
     const response = await ai.models.generateContent({
-      model: MODEL_PARAPHRASE, // Explicitly using 'gemini-2.5-flash'
+      model: MODEL_PARAPHRASE, // Explicitly using 'gemini-3.8-flash'
       contents: text,
       config: {
         systemInstruction: `You are an expert Academic Editor.
@@ -145,6 +155,8 @@ app.post('/api/paraphrase', async (req, res) => {
   }
 });
 
-app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(port, () => console.log(`Server running at http://localhost:${port}`));
+}
+
+export default app;
